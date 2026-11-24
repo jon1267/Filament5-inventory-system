@@ -2,13 +2,11 @@
 
 namespace App\Filament\Resources\Stocks;
 
-use App\Filament\Resources\Stocks\Pages\CreateStock;
-use App\Filament\Resources\Stocks\Pages\EditStock;
 use App\Filament\Resources\Stocks\Pages\ListStocks;
-use App\Filament\Resources\Stocks\Schemas\StockForm;
 use App\Filament\Resources\Stocks\Tables\StocksTable;
 use App\Models\Stock;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,16 +16,25 @@ class StockResource extends Resource
 {
     protected static ?string $model = Stock::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-archive-box'; // Heroicon::OutlinedRectangleStack;
 
-    public static function form(Schema $schema): Schema
-    {
-        return StockForm::configure($schema);
-    }
+    protected static string|UnitEnum|null $navigationGroup = 'Inventory';
+
+    protected ?string $navigationLabel = 'Stock Overview';
+
+    protected ?int $navigationSort = 2;
+
+    protected ?string $recordTitleAttribute = 'product_id';
+
 
     public static function table(Table $table): Table
     {
         return StocksTable::configure($table);
+    }
+
+    public static function canCreate(): bool
+    {
+        return false;
     }
 
     public static function getRelations(): array
@@ -41,8 +48,6 @@ class StockResource extends Resource
     {
         return [
             'index' => ListStocks::route('/'),
-            'create' => CreateStock::route('/create'),
-            'edit' => EditStock::route('/{record}/edit'),
         ];
     }
 }

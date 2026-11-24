@@ -2,18 +2,39 @@
 
 namespace App\Filament\Resources\Stocks\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
+use App\Models\Product;
+use App\Models\Warehouse;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
 class StocksTable
 {
+    protected static int $lowStockThreshold = 10;
+
     public static function configure(Table $table): Table
     {
         return $table
             ->columns([
+                TextColumn::make('product.name')
+                    ->label('Product')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('product.sku')
+                    ->label('SKU')
+                    ->badge()
+                    ->color('gray')
+                    ->searchable(),
+
+                TextColumn::make('warehouse.name')
+                    ->label('Warehouse')
+                    ->searchable()
+                    ->sortable(),
+
+
+                /*
                 TextColumn::make('product.name')
                     ->searchable(),
                 TextColumn::make('warehouse.name')
@@ -29,17 +50,11 @@ class StocksTable
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                     */
             ])
             ->filters([
                 //
             ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ;
     }
 }
